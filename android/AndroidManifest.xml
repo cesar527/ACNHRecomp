@@ -12,6 +12,8 @@
     <application android:label="ACNH Recomp" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:hasCode="true" android:extractNativeLibs="true"
                  android:isGame="true" android:appCategory="game" android:largeHeap="true"
                  android:requestLegacyExternalStorage="true">
+        <!-- Android Game Mode: no OS downscaling, FPS override or ANGLE (res/xml/game_mode_config.xml) -->
+        <meta-data android:name="android.game_mode_config" android:resource="@xml/game_mode_config"/>
         <activity android:name="io.github.acnhrecomp.Home" android:exported="true"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:configChanges="orientation|keyboardHidden|keyboard|screenSize|screenLayout|smallestScreenSize|uiMode|density|navigation">
