@@ -583,6 +583,11 @@ void crash(int sig, siginfo_t* info, void* uc) {
 }
 
 void game_thread(void*) {
+    // The game's main thread does most of each frame's CPU work, but its NVN calls are replayed on another thread,
+    // and the only hook that joined it to the ADPF session (frame_time_probe) runs for Wonder's call site alone:
+    // without it the session held just the replay and present threads, and the CPU clocks fell with no touch.
+    nx::plat::perf_hint_thread();
+    nx::plat::frame_game_main_thread();  // and off the little cores (frame_stats.cpp, NX_AFFINITY)
     try {
         nx::boot();
     } catch (const nx::LongJmp& j) {
