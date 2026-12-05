@@ -9,5 +9,6 @@ namespace nx::plat {
 
 ANativeWindow* android_window();                   // platform_android.cpp: the current window, or null
 int32_t on_input(android_app*, AInputEvent* e);    // platform_android_input.cpp: the glue's input callback
+void audio_shutdown();                             // platform_android_audio.cpp: join the reopen worker, close the stream
 
 }  // namespace nx::plat
