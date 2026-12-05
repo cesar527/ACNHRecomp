@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Game Mode (Android 13+): the game says it handles the performance and battery modes itself, so the OS
+     leaves its resolution and frame rate alone (no Game Mode downscaling or FPS override) and does not swap in ANGLE.
+     The runtime's own thermal modes (video.thermal, thermal.cpp) keep deciding the clocks. -->
+<game-mode-config xmlns:android="http://schemas.android.com/apk/res/android"
+    android:supportsPerformanceGameMode="true"
+    android:supportsBatteryGameMode="true"
+    android:allowGameDownscaling="false"
+    android:allowGameFpsOverride="false"
+    android:allowGameAngleDriver="false" />
